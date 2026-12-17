@@ -1,0 +1,84 @@
+{
+  "Shannon": {
+    "metric": "Shannon",
+    "test": "kruskal",
+    "groups": [
+      "gut",
+      "left palm",
+      "right palm",
+      "tongue"
+    ],
+    "stat_name": "H",
+    "statistic": 11.17619047619047,
+    "p": 0.010810318054033244,
+    "effect_name": "epsilon-squared",
+    "effect": 0.27253968253968236,
+    "summary": {
+      "gut": {
+        "n": 8,
+        "mean": 2.4560750000000002,
+        "median": 2.4327495,
+        "sd": 0.27356567232646095
+      },
+      "left palm": {
+        "n": 8,
+        "mean": 3.012283125,
+        "median": 3.0882135,
+        "sd": 0.4385609520503027
+      },
+      "right palm": {
+        "n": 9,
+        "mean": 2.8343730000000003,
+        "median": 3.008169,
+        "sd": 0.5426264233287024
+      },
+      "tongue": {
+        "n": 9,
+        "mean": 2.3635013333333337,
+        "median": 2.335124,
+        "sd": 0.25316261175971455
+      }
+    }
+  },
+  "Chao1": {
+    "metric": "Chao1",
+    "test": "kruskal",
+    "groups": [
+      "gut",
+      "left palm",
+      "right palm",
+      "tongue"
+    ],
+    "stat_name": "H",
+    "statistic": 11.188217730822243,
+    "p": 0.010750455389707151,
+    "effect_name": "epsilon-squared",
+    "effect": 0.27294059102740814,
+    "summary": {
+      "gut": {
+        "n": 8,
+        "mean": 42.5,
+        "median": 43.0,
+        "sd": 7.801098823700598
+      },
+      "left palm": {
+        "n": 8,
+        "mean": 53.875,
+        "median": 50.5,
+        "sd": 13.81962889722958
+      },
+      "right palm": {
+        "n": 9,
+        "mean": 47.888888888888886,
+        "median": 34.0,
+        "sd": 28.781263195195432
+      },
+      "tongue": {
+        "n": 9,
+        "mean": 29.444444444444443,
+        "median": 27.0,
+        "sd": 8.530989261379817
+      }
+    }
+  }
+}

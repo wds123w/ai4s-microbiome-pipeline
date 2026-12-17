@@ -1,0 +1,9 @@
+{
+  "n_samples": 34,
+  "n_features": 770,
+  "min_reads": 898,
+  "median_reads": 4010.5,
+  "max_reads": 9820,
+  "n_taxa_annotated": 770,
+  "n_metadata_samples": 34
+}

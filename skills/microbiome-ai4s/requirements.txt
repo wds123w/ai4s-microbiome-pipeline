@@ -1,0 +1,9 @@
+# 核心依赖（必需）
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+
+# 可选依赖：仅在需要 UniFrac / Faith PD / 更高质量统计时安装
+# scikit-bio>=0.14
+# statsmodels>=0.14

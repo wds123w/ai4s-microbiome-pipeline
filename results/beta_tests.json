@@ -1,0 +1,19 @@
+{
+  "PERMANOVA": {
+    "method": "PERMANOVA",
+    "pseudo_F": 7.432261875705376,
+    "R2": 0.42635097663736987,
+    "p": 0.0001,
+    "permutations": 9999,
+    "n_groups": 4,
+    "n_samples": 34
+  },
+  "ANOSIM": {
+    "method": "ANOSIM",
+    "R": 0.6853348729792147,
+    "p": 0.0001,
+    "permutations": 9999,
+    "n_groups": 4,
+    "n_samples": 34
+  }
+}

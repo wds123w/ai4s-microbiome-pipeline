@@ -1,0 +1,20 @@
+figure.figsize: 7, 5
+figure.dpi: 120
+savefig.dpi: 300
+savefig.bbox: tight
+figure.facecolor: white
+axes.facecolor: white
+font.family: sans-serif
+font.sans-serif: Microsoft YaHei, SimHei, DejaVu Sans
+axes.unicode_minus: False
+axes.titlesize: 13
+axes.labelsize: 11
+xtick.labelsize: 9
+ytick.labelsize: 9
+legend.fontsize: 9
+axes.linewidth: 1.0
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: False
+xtick.major.width: 1.0
+ytick.major.width: 1.0

@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+# QIIME2 provenance internals (not needed; originals .qza are kept)
+data/raw/**/provenance/
+data/raw/**/metadata.yaml
+data/raw/**/checksums.md5
+data/raw/**/VERSION
