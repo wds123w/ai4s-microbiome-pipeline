@@ -26,7 +26,7 @@
 │   └── processed/               # 干净 TSV
 ├── scripts/pairwise_analysis.py # 补充的两组差异分析
 ├── results/                     # 27 项分析产物 + manifest.json
-├── web/                         # ★ GitHub Pages 交互报告
+├── docs/                        # ★ GitHub Pages 交互报告（web/ 为同源副本）
 │   ├── index.html
 │   ├── assets/css|js|figures
 │   └── data/*.json

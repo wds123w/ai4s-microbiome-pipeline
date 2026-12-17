@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI4S · 人体微生物组群落结构与身体部位关联分析</title>
+<meta name="description" content="基于 Caporaso 2011 Moving Pictures 数据的微生物组 AI4S 分析与可视化，自建 SKILL 工作流驱动，复现身体部位菌群分异的核心结论。">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <nav class="topnav">
+    <div class="brand"><span class="brand-dot"></span> AI4S <span class="brand-sep">/</span> Microbiome Lab</div>
+    <div class="navlinks">
+      <a href="#background">研究背景</a>
+      <a href="#methods">方法</a>
+      <a href="#results">结果</a>
+      <a href="#repro">复现</a>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <div class="tag-row">
+      <span class="tag tag-blue">AI for Science</span>
+      <span class="tag tag-teal">自建 SKILL 驱动</span>
+      <span class="tag tag-purple">真实公开数据</span>
+      <span class="tag tag-amber">出版级可视化</span>
+    </div>
+    <h1>人体微生物组群落结构<br>与<em>身体部位</em>关联分析</h1>
+    <p class="hero-sub">复现 Caporaso et al. (2011) <i>Moving Pictures of the Human Microbiome</i> 的核心统计结论——
+       身体部位是驱动菌群群落结构分异的首要因素。</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-num">34</span><span class="meta-label">样本</span></div>
+      <div class="meta-item"><span class="meta-num">770</span><span class="meta-label">ASV 特征</span></div>
+      <div class="meta-item"><span class="meta-num">4</span><span class="meta-label">身体部位</span></div>
+      <div class="meta-item"><span class="meta-num" id="hero-perm">p&lt;1e-4</span><span class="meta-label">PERMANOVA</span></div>
+    </div>
+    <div class="scroll-cue">向下探索分析全流程 <span>↓</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ BACKGROUND ============ -->
+<section id="background" class="section">
+  <div class="section-head">
+    <div class="kicker">01 · RESEARCH CONTEXT</div>
+    <h2>科研需求与数据集</h2>
+    <p class="lead">从综述到可执行的科学问题</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>立题依据</h3>
+      <p>《微生物宏蛋白质组——从样品处理、数据采集到数据分析》（吴恩慧、乔亮，<i>色谱</i> 2024）指出：理解微生物群落的<b>组成</b>及其<b>功能</b>是微生物组研究的核心问题，群落结构分析是功能解释的前提。</p>
+      <p>本作业选取一个可复现的真实科研任务：以公开的真实 16S rRNA 扩增子数据为对象，系统检验<strong>“不同身体部位的微生物群落结构是否存在显著差异”</strong>，并复现标志性菌群差异。</p>
+      <div class="callout callout-blue">
+        <b>科学假设 H₁：</b>身体部位（肠道 / 舌 / 左右手掌）显著塑造菌群群落结构；不同部位具有特征性的多样性与标志物种。
+      </div>
+    </div>
+    <div class="card">
+      <h3>数据来源</h3>
+      <table class="data-table">
+        <tr><th>项目</th><th>内容</th></tr>
+        <tr><td>数据集</td><td>Moving Pictures of the Human Microbiome</td></tr>
+        <tr><td>原始论文</td><td>Caporaso et al., <i>Genome Biology</i> 12:R50, 2011</td></tr>
+        <tr><td>测序</td><td>Illumina HiSeq · 16S V4 区</td></tr>
+        <tr><td>样本</td><td>34 份（gut 8 / tongue 9 / L-palm 8 / R-palm 9）</td></tr>
+        <tr><td>特征</td><td>770 个 ASV，带七级分类注释</td></tr>
+        <tr><td>reads</td><td>898 – 9,820（中位数 4,010）</td></tr>
+        <tr><td>来源</td><td>QIIME2 官方教程（via microbiomeMarker）</td></tr>
+      </table>
+      <p class="src-note">DOI: 10.1186/gb-2011-12-5-r50 · 数据经 QIIME2/DADA2 质控与注释后发布。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHODS / SKILL ============ -->
+<section id="methods" class="section section-alt">
+  <div class="section-head">
+    <div class="kicker">02 · WORKFLOW</div>
+    <h2>自建 SKILL 工作流</h2>
+    <p class="lead">把分析流程沉淀为可复用技能，再由技能驱动分析</p>
+  </div>
+  <div class="skill-banner">
+    <div class="skill-icon">S</div>
+    <div>
+      <div class="skill-name">skills/microbiome-ai4s/SKILL.md</div>
+      <p>定义了任务目标、输入规范、六步分析流程、8 项质量检查门（QC Gate）与输出格式；脚本可直接执行，换数据集即可复现。</p>
+    </div>
+  </div>
+  <div class="flow" id="flow"></div>
+  <div class="qc-strip">
+    <div class="qc-title">QC 质量门</div>
+    <div class="qc-items">
+      <span>✓ 方向确认</span><span>✓ 数据对齐</span><span>✓ 深度报告</span>
+      <span>✓ 固定种子 42</span><span>✓ 置换 9,999 次</span><span>✓ 效应量 + p/q</span><span>✓ 局限声明</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results" class="section">
+  <div class="section-head">
+    <div class="kicker">03 · RESULTS</div>
+    <h2>分析结果</h2>
+    <p class="lead">交互图表 · 悬停查看细节，点击图例可隐藏/显示分组</p>
+  </div>
+
+  <!-- Key stats -->
+  <div class="stat-grid" id="stat-grid"></div>
+
+  <!-- PCoA + alpha -->
+  <div class="plot-row">
+    <div class="plot-card wide">
+      <div class="plot-head"><h3>Beta 多样性 · PCoA</h3><span class="plot-badge">Bray-Curtis</span></div>
+      <p class="plot-desc">不同颜色代表身体部位。PCoA1 与 PCoA2 合计解释 47.8% 的群落变异；肠道（蓝）与舌（红）明显分离。</p>
+      <div id="plot-pcoa" class="plot"></div>
+      <div class="plot-static"><a href="assets/figures/pcoa.png" target="_blank">查看 300 dpi 静态图 ↗</a></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-head"><h3>Alpha 多样性</h3><span class="plot-badge">Shannon</span></div>
+      <p class="plot-desc">Kruskal-Wallis p=0.0108，效应量 ε²=0.273。手掌样本多样性高于舌与肠道。</p>
+      <div id="plot-alpha" class="plot"></div>
+      <div class="plot-static"><a href="assets/figures/alpha_diversity.png" target="_blank">查看静态图 ↗</a></div>
+    </div>
+  </div>
+
+  <!-- Composition -->
+  <div class="plot-row">
+    <div class="plot-card">
+      <div class="plot-head"><h3>门水平群落组成</h3><span class="plot-badge">Stacked bar</span></div>
+      <p class="plot-desc">按身体部位展示平均相对丰度。厚壁菌门（Firmicutes）与拟杆菌门（Bacteroidetes）在肠道占优。</p>
+      <div id="plot-composition" class="plot"></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-head"><h3>属水平标志菌热图</h3><span class="plot-badge">Top 15 genera</span></div>
+      <p class="plot-desc">各部位平均相对丰度（颜色越深丰度越高）。Roseburia 富集于肠道，Rothia 富集于舌。</p>
+      <div id="plot-heatmap" class="plot"></div>
+    </div>
+  </div>
+
+  <!-- Rarefaction + differential -->
+  <div class="plot-row">
+    <div class="plot-card">
+      <div class="plot-head"><h3>稀释曲线</h3><span class="plot-badge">Rarefaction</span></div>
+      <p class="plot-desc">期望观测 ASV 数随测序深度的变化，用于评估各样本测序深度是否充分。</p>
+      <div id="plot-rarefaction" class="plot"></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-head"><h3>差异物种 · 火山图</h3><span class="plot-badge">gut vs tongue</span></div>
+      <p class="plot-desc">Mann-Whitney + BH-FDR。55/257 个 ASV 显著（q&lt;0.05 且 |log₂FC|&gt;1）。悬停查看菌属。</p>
+      <div id="plot-volcano" class="plot"></div>
+      <div class="plot-static"><a href="assets/figures/volcano_gut_vs_tongue.png" target="_blank">查看静态图 ↗</a></div>
+    </div>
+  </div>
+
+  <!-- Interpretation -->
+  <div class="interpret card">
+    <div class="interp-tag">生物学解读</div>
+    <h3>统计证据指向明确的部位特异性群落结构</h3>
+    <ul>
+      <li><b>群落结构：</b>PERMANOVA pseudo-F=7.43, R²=0.426, p&lt;10⁻⁴（9,999 次置换）；ANOSIM R=0.685, p&lt;10⁻⁴。身体部位解释了约 42.6% 的群落距离变异，与原文“body site 是首要驱动因素”一致。</li>
+      <li><b>多样性：</b>Shannon 与 Chao1 在四组间均显著差异（p≈0.011）；手掌（left palm 均值 3.01）高于舌（2.36）与肠道（2.46）。</li>
+      <li><b>标志菌：</b>肠道中 <i>Roseburia</i>、<i>Oscillospira</i>、<i>Bacteroides</i> 显著富集；舌中 <i>Rothia</i>、<i>Veillonella</i>、<i>Campylobacter</i> 富集——符合已知生态分布。</li>
+    </ul>
+    <div class="caveat">⚠ 局限：n=8–9/组属小样本；reads 最低 898（ &lt;1000 需谨慎）；相对丰度为成分数据，正式发表应补充 ANCOM/ALDEx2。结论为统计证据，最终生物学解释由研究者确认。</div>
+  </div>
+</section>
+
+<!-- ============ REPRO ============ -->
+<section id="repro" class="section section-alt">
+  <div class="section-head">
+    <div class="kicker">04 · REPRODUCIBILITY</div>
+    <h2>可复现性与交付物</h2>
+    <p class="lead">固定参数 · 记录版本 · 产物可追溯</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>复现命令</h3>
+      <pre class="code"><code># 1) 数据准备（QIIME2 → TSV）
+python skills/microbiome-ai4s/scripts/prepare_data.py --out data/processed
+
+# 2) 端到端分析（SKILL 驱动）
+python skills/microbiome-ai4s/scripts/run_pipeline.py \
+  --asv data/processed/asv_table.tsv \
+  --tax data/processed/taxonomy.tsv \
+  --meta data/processed/metadata.csv \
+  --out results --group group --level genus --permutations 9999
+
+# 3) 网页数据导出 + 交互报告
+python skills/microbiome-ai4s/scripts/export_web_data.py
+python scripts/pairwise_analysis.py</code></pre>
+      <p class="src-note">关键参数：min_count=2 · min_prevalence=0.1 · 距离=Bray-Curtis · 种子=42 · 置换=9999 · 差异检验=Mann-Whitney+BH-FDR。</p>
+    </div>
+    <div class="card">
+      <h3>环境版本</h3>
+      <div id="env-table" class="data-table"></div>
+      <h3 style="margin-top:18px">交付物清单</h3>
+      <ul class="deliverables">
+        <li><span class="file-ico">◆</span> <code>skills/microbiome-ai4s/SKILL.md</code> — 自建技能定义</li>
+        <li><span class="file-ico">◆</span> <code>skills/…/scripts/</code> — 7 个可复用分析脚本</li>
+        <li><span class="file-ico">◆</span> <code>data/raw</code> + <code>data/processed</code> — 原始与干净数据</li>
+        <li><span class="file-ico">◆</span> <code>results/</code> — 表格 + 27 项图表/报告/manifest</li>
+        <li><span class="file-ico">◆</span> <code>WORKFLOW_LOG.md</code> — SKILL 调用记录</li>
+        <li><span class="file-ico">◆</span> <code>web/</code> — 本交互报告（GitHub Pages）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><span class="brand-dot"></span> AI4S Microbiome Lab · 微生物组数据分析与可视化</div>
+    <div>自建 SKILL 驱动 · 真实公开数据 · 可复现工作流 · GitHub Pages 发布</div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

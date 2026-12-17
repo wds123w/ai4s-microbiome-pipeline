@@ -1,0 +1,384 @@
+{
+ "comparison": "gut vs tongue",
+ "n_sig": 55,
+ "n_tested": 257,
+ "top": [
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "e8e6b7fc969005938de8ac7ffb94f17c",
+   "mean_a": 0.0,
+   "mean_b": 0.0316441524,
+   "log2FC": -14.949696896,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Rothia"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "535696cecf56f03d3401d7d6dbe66d7b",
+   "mean_a": 0.0192730405,
+   "mean_b": 0.0,
+   "log2FC": 14.2343714208,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Roseburia"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "9f718b8f66b79c3de80546ca9a54539c",
+   "mean_a": 0.0,
+   "mean_b": 0.0218640706,
+   "log2FC": -14.416340389,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Veillonella"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "44ff26d8105cf822417b4b0c4eb27c02",
+   "mean_a": 0.0164563265,
+   "mean_b": 0.0,
+   "log2FC": 14.006442366,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Bacteroides"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "ebe0e9790089ad4f40151cb4a3231a8f",
+   "mean_a": 0.0,
+   "mean_b": 0.0149860403,
+   "log2FC": -13.8714278774,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Unassigned"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "d1d750ce3b00503c204516d27ca0d3b0",
+   "mean_a": 0.0,
+   "mean_b": 0.0086036038,
+   "log2FC": -13.0708930415,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Unassigned"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "fc15824cd9e9c29e1319d32843452b54",
+   "mean_a": 0.0053308645,
+   "mean_b": 0.0,
+   "log2FC": 12.3804243912,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Desulfovibrio"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "1f50ac250618ced095a2a5c34bae7651",
+   "mean_a": 0.0,
+   "mean_b": 0.0088813527,
+   "log2FC": -13.1167261494,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Campylobacter"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "2514cdaab96a1a42cf15506f2ecf6439",
+   "mean_a": 0.0,
+   "mean_b": 0.007953823,
+   "log2FC": -12.9576141155,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Oribacterium"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "41fedaa9200e2933821f84ecdc0b0772",
+   "mean_a": 0.0071695341,
+   "mean_b": 0.0,
+   "log2FC": 12.8078648624,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Blautia"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "3c9c437f27aca05f8db167cd080ff1ec",
+   "mean_a": 0.0,
+   "mean_b": 0.1043864159,
+   "log2FC": -16.6715882777,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Prevotella"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "154709e160e8cada6bfb21115acc80f5",
+   "mean_a": 0.1155764692,
+   "mean_b": 0.0005555556,
+   "log2FC": 7.6981187638,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Bacteroides"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "d86ef5d6394f5dbeb945f39aa25e7426",
+   "mean_a": 0.0310193572,
+   "mean_b": 0.0,
+   "log2FC": 14.9209276786,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Phascolarctobacterium"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "bfbed36e63b69fec4627424163d20118",
+   "mean_a": 0.0400392211,
+   "mean_b": 0.0,
+   "log2FC": 15.2891623209,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Faecalibacterium"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "0305a4993ecf2d8ef4149fdfc7592603",
+   "mean_a": 0.088629289,
+   "mean_b": 0.0,
+   "log2FC": 16.4355121974,
+   "pvalue": 0.0002166497,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Bacteroides"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "699071a4a7ce68918e4cd93a61275ecd",
+   "mean_a": 0.0,
+   "mean_b": 0.0512405367,
+   "log2FC": -15.6450261217,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Streptococcus"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "d29fe3c70564fc0f69f2c03e0d1e5561",
+   "mean_a": 0.0,
+   "mean_b": 0.070786283,
+   "log2FC": -16.111202582,
+   "pvalue": 0.0003101556,
+   "qvalue": 0.0046888228,
+   "significant": true,
+   "genus": "Streptococcus"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "997056ba80681bbbdd5d09aa591eadc0",
+   "mean_a": 5.32898e-05,
+   "mean_b": 0.0956298836,
+   "log2FC": -10.7825809392,
+   "pvalue": 0.0004007268,
+   "qvalue": 0.0057214887,
+   "significant": true,
+   "genus": "Fusobacterium"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "1d2e5f3444ca750c85302ceee2473331",
+   "mean_a": 0.0001653906,
+   "mean_b": 0.1826693778,
+   "log2FC": -10.1004528295,
+   "pvalue": 0.0004799698,
+   "qvalue": 0.0064922228,
+   "significant": true,
+   "genus": "Haemophilus"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "ee0fb26fca3afb05e0b288d6fcab899e",
+   "mean_a": 0.0103219996,
+   "mean_b": 0.0,
+   "log2FC": 13.3335746161,
+   "pvalue": 0.0008387603,
+   "qvalue": 0.0093722348,
+   "significant": true,
+   "genus": "Bacteroides"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "4b8228f4d7d3809aa6827e8d9e11a9ae",
+   "mean_a": 0.0016617803,
+   "mean_b": 0.0,
+   "log2FC": 10.6993818852,
+   "pvalue": 0.0008387603,
+   "qvalue": 0.0093722348,
+   "significant": true,
+   "genus": "Oscillospira"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "29a92aecac56c855cbfc0debf9bda0c8",
+   "mean_a": 0.003632383,
+   "mean_b": 0.0,
+   "log2FC": 11.8270977295,
+   "pvalue": 0.0008387603,
+   "qvalue": 0.0093722348,
+   "significant": true,
+   "genus": "Oscillospira"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "b44621e5c80607cdfacbf7a81e1cbe41",
+   "mean_a": 0.0008274152,
+   "mean_b": 0.0214598079,
+   "log2FC": -4.6952064885,
+   "pvalue": 0.0008368955,
+   "qvalue": 0.0093722348,
+   "significant": true,
+   "genus": "Streptococcus"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "5ada68b9a081358e1a7d5f1d351e656a",
+   "mean_a": 0.0,
+   "mean_b": 0.0056168527,
+   "log2FC": -12.4558030898,
+   "pvalue": 0.0010307206,
+   "qvalue": 0.0105958079,
+   "significant": true,
+   "genus": "Leptotrichia"
+  },
+  {
+   "comparison": "gut_vs_tongue",
+   "feature": "ae27459b7f5465815b1f565d792083ce",
+   "mean_a": 0.0,
+   "mean_b": 0.0128731841,
+   "log2FC": -13.6521933867,
+   "pvalue": 0.0010307206,
+   "qvalue": 0.0105958079,
+   "significant": true,
+   "genus": "Prevotella"
+  }
+ ],
+ "enrichment": [
+  {
+   "level": "genus",
+   "taxon": "Streptococcus",
+   "n_sig": 3,
+   "n_background": 3,
+   "odds_ratio": 4.8846153846,
+   "pvalue": 0.0700442524,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Oscillospira",
+   "n_sig": 7,
+   "n_background": 15,
+   "odds_ratio": 2.3527777778,
+   "pvalue": 0.0704532842,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Bacteroides",
+   "n_sig": 4,
+   "n_background": 8,
+   "odds_ratio": 2.4411764706,
+   "pvalue": 0.1424665275,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Blautia",
+   "n_sig": 3,
+   "n_background": 7,
+   "odds_ratio": 2.0604395604,
+   "pvalue": 0.2500741083,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Veillonella",
+   "n_sig": 2,
+   "n_background": 4,
+   "odds_ratio": 2.3867924528,
+   "pvalue": 0.2860525558,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Roseburia",
+   "n_sig": 2,
+   "n_background": 4,
+   "odds_ratio": 2.3867924528,
+   "pvalue": 0.2860525558,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Faecalibacterium",
+   "n_sig": 2,
+   "n_background": 4,
+   "odds_ratio": 2.3867924528,
+   "pvalue": 0.2860525558,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Desulfovibrio",
+   "n_sig": 1,
+   "n_background": 1,
+   "odds_ratio": 4.7407407407,
+   "pvalue": 0.3219556435,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Campylobacter",
+   "n_sig": 1,
+   "n_background": 1,
+   "odds_ratio": 4.7407407407,
+   "pvalue": 0.3219556435,
+   "qvalue": 0.6686771057,
+   "significant": false
+  },
+  {
+   "level": "genus",
+   "taxon": "Moryella",
+   "n_sig": 1,
+   "n_background": 1,
+   "odds_ratio": 4.7407407407,
+   "pvalue": 0.3219556435,
+   "qvalue": 0.6686771057,
+   "significant": false
+  }
+ ]
+}

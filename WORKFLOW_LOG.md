@@ -33,7 +33,7 @@
 | Step 3 | `alpha_diversity / beta_diversity / pcoa / permanova / anosim / group_alpha_test` | Shannon p=0.0108, ε²=0.273；PCoA 28.4%/19.5%；PERMANOVA F=7.43 p=1e-4；ANOSIM R=0.685 p=1e-4 |
 | Step 4 | `screen_groups`（多组 KW + BH-FDR）+ 补充 `pairwise_analysis.py`（gut vs tongue） | 104 个候选特征；55/257 个 ASV 显著 |
 | Step 5 | `plots.py` 全部绘图函数 | 9 张 300 dpi PNG+PDF（PCoA、Alpha、堆叠图、热图、火山图、稀释曲线等） |
-| Step 6 | `run_pipeline.py` 写报告 + `export_web_data.py` 导出 JSON | analysis_report.md、manifest.json、web/data/*.json、交互网页 |
+| Step 6 | `run_pipeline.py` 写报告 + `export_web_data.py` 导出 JSON | analysis_report.md、manifest.json、docs/data/*.json、交互网页 |
 
 ### 完整可复现命令
 
@@ -71,4 +71,4 @@ python scripts/pairwise_analysis.py
 
 ## 6. 产物清单
 
-见 `results/manifest.json`（27 项）与 `web/` 目录（交互报告）。
+见 `results/manifest.json`（27 项）与 `docs/` 目录（交互报告）。
